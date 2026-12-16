@@ -1,16 +1,9 @@
-// One Formula, Same Face entry: a reusable AI image recipe that locks one
-// face, one style and one light across three scenes, with a pass/fail
-// checklist. Three drafts were sim-judged blind; this Mara Voss draft won
-// the round-robin (mole + nose-bump face lock, teal-amber light lock).
-// 996 chars, under the 1000-char gate. Deterministic, no network.
+// One Formula, Same Face v2: mechanism-first rewrite after round 1 scored
+// 452,512 (<550k). Adds seed, reference frame, identity/style strengths and
+// a fail protocol to the verbatim character/look cards. Sim-judged 2-0
+// against the round-1 draft. 977 chars, under the 1000-char gate.
 import { mkdirSync, writeFileSync } from "node:fs";
-const formula = `SAME-FACE FORMULA — change only [SCENE], [POSE], [WARDROBE], [CAMERA].
-FACE LOCK (repeat verbatim): Mara Voss, 34, oval face, wide-set almond hazel eyes, straight dark brows, narrow nose with slight bump, full lower lip, mole on left cheek, warm olive skin, visible pores, black bob, center part, blunt ends at jaw.
-STYLE+LIGHT: photoreal editorial, muted teal-amber palette, fine 35mm grain, soft window key camera-left 45°, faint amber rim right, 5500K, gentle contrast, no beauty filter.
-TEMPLATE: "[FACE LOCK], [POSE: standing, arms crossed], [WARDROBE: rust coat], in [SCENE], [CAMERA: 85mm waist-up], [STYLE+LIGHT], same woman, identical face."
-SCENES: 1) Rust coat, rainy Lisbon tram stop, waist-up. 2) White shirt, sunlit archive, close-up. 3) Green evening dress, hotel corridor, full-length.
-CHECK pass/fail: left-cheek mole present; eye spacing/brows same; bob length same; key light from left; teal-amber only; hands 5 fingers; no age drift. Any fail: regenerate, change nothing else.`;
-// Gate: entry.txt must be 1..1000 characters.
+const formula = "ONE CHARACTER, THREE POSTERS.\nCHARACTER CARD (verbatim every time): Jun Park, 41, square jaw, deep-set dark-brown eyes, heavy straight brows, broad nose, thin upper lip, scar through right eyebrow, salt-and-pepper crew cut, weathered tan skin, chin stubble only.\nLOOK CARD: cinematic realism, desaturated blue-grey, one red accent, overcast key upper-left, cool rim, 4800K, shallow depth of field, matte skin.\nSETTINGS: seed 90210; reference = first approved frame; identity 0.8, style 0.6; aspect 4:5 always (changing it re-crops the face).\nPROMPT: \"[CHARACTER CARD], [ACTION], [OUTFIT], [PLACE], [50mm medium], [LOOK CARD], identical man, same scar.\" NEGATIVE: beard, younger, scar missing, cartoon.\nSCENES: 1) boat engine, navy jacket, dawn harbor. 2) noodles, grey sweater, night market. 3) red parka, cabin doorway, wide.\nPASS/FAIL: scar visible; jaw unchanged; crew cut same; one red object; light upper-left. Fail: seed +1, same prompt \u2014 never edit cards to fix a scene.";
 if (formula.length > 1000) throw new Error("formula over 1000-char gate");
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", formula, "utf8");
